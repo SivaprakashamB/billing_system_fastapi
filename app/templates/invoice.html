@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice</title>
+</head>
+<body>
+    <h1>Invoice #{{ purchase.id }}</h1>
+    <p><strong>Customer:</strong> {{ purchase.customer_id }}</p>
+    <p><strong>Product:</strong> {{ product.name }}</p>
+    <p><strong>Quantity:</strong> {{ quantity }}</p>
+    <p><strong>Price per Unit:</strong> ₹{{ product.price }}</p>
+    <p><strong>Total without Tax:</strong> ₹{{ purchase.total_without_tax }}</p>
+    <p><strong>Tax:</strong> ₹{{ purchase.total_tax }}</p>
+    <p><strong>Net Price:</strong> ₹{{ purchase.net_price }}</p>
+    <p><strong>Cash Paid:</strong> ₹{{ purchase.cash_paid }}</p>
+    <p><strong>Balance Returned:</strong> ₹{{ balance }}</p>
+</body>
+</html>

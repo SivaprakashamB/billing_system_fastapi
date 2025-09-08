@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+</head>
+<body>
+    <h1>Customer Billing</h1>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    <form method="post">
+        <label>Email:</label>
+        <input type="email" name="customer_email" required><br><br>
+
+        <label>Product:</label>
+        <select name="product_id" required>
+            {% for product in products %}
+                <option value="{{ product.id }}">{{ product.name }} - ₹{{ product.price }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="1" required><br><br>
+
+        <label>Cash Paid:</label>
+        <input type="number" step="0.01" name="cash_paid" required><br><br>
+
+        <button type="submit">Generate Bill</button>
+    </form>
+</body>
+</html>
